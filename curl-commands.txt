@@ -1,0 +1,95 @@
+# CURL Commands to Add Data to the E-Commerce API
+
+# ===== ADD PRODUCTS =====
+
+curl -X POST http://localhost:3000/products ^
+  -H "Content-Type: application/json" ^
+  -d "{\"name\": \"Laptop\", \"price\": 999.99, \"stock\": 10}"
+
+curl -X POST http://localhost:3000/products ^
+  -H "Content-Type: application/json" ^
+  -d "{\"name\": \"Mouse\", \"price\": 29.99, \"stock\": 50}"
+
+curl -X POST http://localhost:3000/products ^
+  -H "Content-Type: application/json" ^
+  -d "{\"name\": \"Keyboard\", \"price\": 79.99, \"stock\": 30}"
+
+
+# ===== ADD USERS =====
+
+curl -X POST http://localhost:3000/users ^
+  -H "Content-Type: application/json" ^
+  -d "{\"name\": \"John Doe\", \"email\": \"john@example.com\", \"phone\": \"1234567890\"}"
+
+curl -X POST http://localhost:3000/users ^
+  -H "Content-Type: application/json" ^
+  -d "{\"name\": \"Jane Smith\", \"email\": \"jane@example.com\", \"phone\": \"0987654321\"}"
+
+
+# ===== VIEW ALL PRODUCTS =====
+
+curl http://localhost:3000/products
+
+
+# ===== VIEW ALL USERS =====
+
+curl http://localhost:3000/users
+
+
+# ===== VIEW ALL ORDERS =====
+
+curl http://localhost:3000/orders
+
+
+# ===== GET PRODUCT BY ID =====
+# Replace PRODUCT_ID with actual MongoDB ObjectId from the products list
+
+curl http://localhost:3000/products/PRODUCT_ID
+
+
+# ===== GET USER BY ID =====
+# Replace USER_ID with actual MongoDB ObjectId from the users list
+
+curl http://localhost:3000/users/USER_ID
+
+
+# ===== CREATE ORDER =====
+# Replace USER_ID and PRODUCT_ID with actual ObjectIds
+
+curl -X POST http://localhost:3000/orders ^
+  -H "Content-Type: application/json" ^
+  -d "{\"userId\": \"USER_ID\", \"items\": [{\"productId\": \"PRODUCT_ID\", \"quantity\": 2}], \"status\": \"pending\"}"
+
+
+# ===== UPDATE PRODUCT =====
+# Replace PRODUCT_ID with actual ObjectId
+
+curl -X PUT http://localhost:3000/products/PRODUCT_ID ^
+  -H "Content-Type: application/json" ^
+  -d "{\"price\": 899.99, \"stock\": 8}"
+
+
+# ===== UPDATE USER =====
+# Replace USER_ID with actual ObjectId
+
+curl -X PUT http://localhost:3000/users/USER_ID ^
+  -H "Content-Type: application/json" ^
+  -d "{\"email\": \"newemail@example.com\", \"phone\": \"1111111111\"}"
+
+
+# ===== DELETE PRODUCT =====
+# Replace PRODUCT_ID with actual ObjectId
+
+curl -X DELETE http://localhost:3000/products/PRODUCT_ID
+
+
+# ===== DELETE USER =====
+# Replace USER_ID with actual ObjectId
+
+curl -X DELETE http://localhost:3000/users/USER_ID
+
+
+# ===== DELETE ORDER =====
+# Replace ORDER_ID with actual ObjectId
+
+curl -X DELETE http://localhost:3000/orders/ORDER_ID
